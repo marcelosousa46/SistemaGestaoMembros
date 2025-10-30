@@ -1,0 +1,139 @@
+<div class="container-fluid py-4">
+  <div class="row mb-3">
+    <div class="col-12">
+      <h1 class="h3"><i class="fas fa-plus-circle mr-2"></i>Gerar Mensalidade</h1>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+    <i class="fas fa-exclamation-triangle mr-2"></i>
+    {{ error }}
+    <button type="button" class="close" (click)="error = ''">
+      <span>&times;</span>
+    </button>
+  </div>
+
+  <!-- Formulário -->
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-file-invoice mr-2"></i>Dados da Mensalidade</h3>
+        </div>
+        <form [formGroup]="mensalidadeForm" (ngSubmit)="onSubmit()">
+          <div class="card-body">
+            <!-- Membro -->
+            <div class="form-group">
+              <label for="membroId">Membro <span class="text-danger">*</span></label>
+              <select class="form-control" id="membroId"
+                      formControlName="membroId"
+                      [class.is-invalid]="submitted && f['membroId'].errors">
+                <option value="">Selecione um membro...</option>
+                <option *ngFor="let membro of membros" [value]="membro.id">
+                  {{ membro.nome }} - {{ membro.cpf }}
+                </option>
+              </select>
+              <div *ngIf="submitted && f['membroId'].errors" class="invalid-feedback">
+                <div *ngIf="f['membroId'].errors['required']">Membro é obrigatório</div>
+              </div>
+            </div>
+
+            <!-- Plano ID (simplificado) -->
+            <div class="form-group">
+              <label for="planoId">Plano ID <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" id="planoId"
+                     formControlName="planoId"
+                     [class.is-invalid]="submitted && f['planoId'].errors">
+              <small class="form-text text-muted">
+                ID do plano associado (ex: 1 = Básico, 2 = Premium)
+              </small>
+              <div *ngIf="submitted && f['planoId'].errors" class="invalid-feedback">
+                <div *ngIf="f['planoId'].errors['required']">Plano é obrigatório</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- Competência -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="competencia">Competência <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="competencia"
+                           formControlName="competencia"
+                           placeholder="MM/AAAA"
+                           [class.is-invalid]="submitted && f['competencia'].errors">
+                    <div class="input-group-append">
+                      <button class="btn btn-outline-secondary" type="button"
+                              (click)="gerarCompetenciaProximoMes()"
+                              title="Gerar para próximo mês">
+                        <i class="fas fa-calendar-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <small class="form-text text-muted">
+                    Formato: MM/AAAA (ex: 12/2025)
+                  </small>
+                  <div *ngIf="submitted && f['competencia'].errors" class="invalid-feedback d-block">
+                    <div *ngIf="f['competencia'].errors['required']">Competência é obrigatória</div>
+                    <div *ngIf="f['competencia'].errors['pattern']">Formato inválido (use MM/AAAA)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data de Vencimento -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="dataVencimento">Data de Vencimento <span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" id="dataVencimento"
+                         formControlName="dataVencimento"
+                         [class.is-invalid]="submitted && f['dataVencimento'].errors">
+                  <div *ngIf="submitted && f['dataVencimento'].errors" class="invalid-feedback">
+                    <div *ngIf="f['dataVencimento'].errors['required']">Data de vencimento é obrigatória</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Valor Original -->
+            <div class="form-group">
+              <label for="valorOriginal">Valor Original <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">R$</span>
+                </div>
+                <input type="number" class="form-control" id="valorOriginal"
+                       formControlName="valorOriginal" step="0.01" min="0"
+                       [class.is-invalid]="submitted && f['valorOriginal'].errors">
+              </div>
+              <div *ngIf="submitted && f['valorOriginal'].errors" class="invalid-feedback d-block">
+                <div *ngIf="f['valorOriginal'].errors['required']">Valor é obrigatório</div>
+                <div *ngIf="f['valorOriginal'].errors['min']">Valor deve ser maior que zero</div>
+              </div>
+            </div>
+
+            <!-- Dica -->
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle mr-2"></i>
+              <strong>Dica:</strong> Após criar a mensalidade, ela ficará com status "Pendente" até ser paga.
+              Mensalidades vencidas serão automaticamente calculadas com multa e juros.
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              <span *ngIf="!loading"><i class="fas fa-check mr-2"></i>Gerar Mensalidade</span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm mr-2"></span>
+                Gerando...
+              </span>
+            </button>
+            <button type="button" class="btn btn-secondary ml-2" (click)="cancelar()" [disabled]="loading">
+              <i class="fas fa-times mr-2"></i>Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

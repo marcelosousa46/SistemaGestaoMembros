@@ -16,6 +16,29 @@ public class MensalidadeRepository : Repository<Mensalidade>, IMensalidadeReposi
     }
 
     /// <summary>
+    /// Obtém uma mensalidade por ID com suas navegações
+    /// </summary>
+    public override async Task<Mensalidade?> ObterPorIdAsync(int id)
+    {
+        return await _dbSet
+            .Include(m => m.Membro)
+            .Include(m => m.Plano)
+            .FirstOrDefaultAsync(m => m.Id == id);
+    }
+
+    /// <summary>
+    /// Obtém todas as mensalidades com suas navegações
+    /// </summary>
+    public override async Task<IEnumerable<Mensalidade>> ObterTodosAsync()
+    {
+        return await _dbSet
+            .Include(m => m.Membro)
+            .Include(m => m.Plano)
+            .OrderByDescending(m => m.DataVencimento)
+            .ToListAsync();
+    }
+
+    /// <summary>
     /// Obtém mensalidades por membro
     /// </summary>
     public async Task<IEnumerable<Mensalidade>> ObterPorMembroAsync(int membroId)

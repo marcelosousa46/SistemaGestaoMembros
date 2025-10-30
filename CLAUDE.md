@@ -2,6 +2,15 @@
 
 Este projeto foi desenvolvido integralmente utilizando o **Claude Code**, demonstrando a capacidade de criar sistemas complexos seguindo as melhores práticas de arquitetura de software.
 
+## 🌐 Idioma de Interação
+
+**IMPORTANTE**: Todas as interações com o Claude Code neste projeto devem ser realizadas em **Português Brasil (pt-BR)**.
+
+- Código: Comentários e documentação em português
+- Commits: Mensagens em português
+- Conversas: Sempre em português brasileiro
+- Nomenclatura: Classes, métodos e variáveis preferencialmente em português quando relacionadas ao domínio
+
 ## 📋 Processo de Desenvolvimento
 
 ### 1. Planejamento da Arquitetura

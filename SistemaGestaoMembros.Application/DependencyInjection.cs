@@ -21,6 +21,7 @@ public static class DependencyInjection
         services.AddScoped<IFidelidadeService, FidelidadeService>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IAuditService, AuditService>();
+        services.AddScoped<IPlanoService, PlanoService>();
 
         return services;
     }

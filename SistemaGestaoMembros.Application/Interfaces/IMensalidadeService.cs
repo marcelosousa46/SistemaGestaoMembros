@@ -29,6 +29,11 @@ public interface IMensalidadeService
     Task<Result<IEnumerable<MensalidadeResponse>>> ObterPorMembroAsync(int membroId);
 
     /// <summary>
+    /// Obtém todas as mensalidades
+    /// </summary>
+    Task<Result<IEnumerable<MensalidadeResponse>>> ObterTodasAsync();
+
+    /// <summary>
     /// Obtém mensalidades vencidas
     /// </summary>
     Task<Result<IEnumerable<MensalidadeResponse>>> ObterVencidasAsync();

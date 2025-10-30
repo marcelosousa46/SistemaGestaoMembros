@@ -150,6 +150,23 @@ public class MensalidadeService : IMensalidadeService
     }
 
     /// <summary>
+    /// Obtém todas as mensalidades
+    /// </summary>
+    public async Task<Result<IEnumerable<MensalidadeResponse>>> ObterTodasAsync()
+    {
+        try
+        {
+            var mensalidades = await _mensalidadeRepository.ObterTodosAsync();
+            var response = _mapper.Map<IEnumerable<MensalidadeResponse>>(mensalidades);
+            return Result<IEnumerable<MensalidadeResponse>>.Ok(response);
+        }
+        catch (Exception ex)
+        {
+            return Result<IEnumerable<MensalidadeResponse>>.Falha($"Erro ao buscar mensalidades: {ex.Message}");
+        }
+    }
+
+    /// <summary>
     /// Obtém mensalidades vencidas
     /// </summary>
     public async Task<Result<IEnumerable<MensalidadeResponse>>> ObterVencidasAsync()

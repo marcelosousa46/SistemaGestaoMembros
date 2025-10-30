@@ -44,7 +44,17 @@
       "Bash(npm install --save admin-lte@^3.2)",
       "Bash(npm install --save --legacy-peer-deps admin-lte@^3.2)",
       "Bash(git init)",
-      "Bash(git add .)"
+      "Bash(git add .)",
+      "Bash(if exist .angularcache rmdir /s /q .angularcache)",
+      "Bash(npm start)",
+      "Bash(taskkill /PID 22536 /F)",
+      "Bash(taskkill //PID 22536 //F)",
+      "Bash(if exist .angular rmdir /s /q .angular)",
+      "Bash(if exist node_modules.cache rmdir /s /q node_modules.cache)",
+      "Bash(taskkill //PID 14628 //F)",
+      "Bash(findstr :5047)",
+      "Bash(taskkill //PID 13304 //F)",
+      "Bash(taskkill //PID 20792 //F)"
     ],
     "deny": [],
     "ask": []

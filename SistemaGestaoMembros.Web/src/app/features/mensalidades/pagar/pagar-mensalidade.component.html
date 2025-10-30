@@ -1,0 +1,139 @@
+<div class="container-fluid py-4">
+  <div class="row mb-3">
+    <div class="col-12">
+      <h1 class="h3"><i class="fas fa-dollar-sign mr-2"></i>Pagar Mensalidade</h1>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading && !mensalidade" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Carregando...</span>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+    <i class="fas fa-exclamation-triangle mr-2"></i>
+    {{ error }}
+    <button type="button" class="close" (click)="error = ''">
+      <span>&times;</span>
+    </button>
+  </div>
+
+  <!-- Formulário -->
+  <div class="row" *ngIf="mensalidade">
+    <!-- Informações da Mensalidade -->
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-info-circle mr-2"></i>Informações da Mensalidade</h3>
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5">Membro:</dt>
+            <dd class="col-sm-7">{{ mensalidade.nomeMembro }}</dd>
+
+            <dt class="col-sm-5">Plano:</dt>
+            <dd class="col-sm-7">{{ mensalidade.nomePlano }}</dd>
+
+            <dt class="col-sm-5">Competência:</dt>
+            <dd class="col-sm-7">{{ mensalidade.competencia }}</dd>
+
+            <dt class="col-sm-5">Vencimento:</dt>
+            <dd class="col-sm-7">{{ formatarData(mensalidade.dataVencimento) }}</dd>
+
+            <dt class="col-sm-5">Valor Original:</dt>
+            <dd class="col-sm-7">{{ formatarMoeda(mensalidade.valorOriginal) }}</dd>
+
+            <dt class="col-sm-5" *ngIf="mensalidade.valorDesconto > 0">Desconto:</dt>
+            <dd class="col-sm-7 text-success" *ngIf="mensalidade.valorDesconto > 0">
+              -{{ formatarMoeda(mensalidade.valorDesconto) }}
+            </dd>
+
+            <dt class="col-sm-5" *ngIf="mensalidade.valorMulta > 0">Multa:</dt>
+            <dd class="col-sm-7 text-danger" *ngIf="mensalidade.valorMulta > 0">
+              +{{ formatarMoeda(mensalidade.valorMulta) }}
+            </dd>
+
+            <dt class="col-sm-5" *ngIf="mensalidade.valorJuros > 0">Juros:</dt>
+            <dd class="col-sm-7 text-warning" *ngIf="mensalidade.valorJuros > 0">
+              +{{ formatarMoeda(mensalidade.valorJuros) }}
+            </dd>
+
+            <dt class="col-sm-5"><strong>Valor Total:</strong></dt>
+            <dd class="col-sm-7"><strong class="text-primary">{{ formatarMoeda(mensalidade.valorTotal) }}</strong></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulário de Pagamento -->
+    <div class="col-md-7">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-credit-card mr-2"></i>Dados do Pagamento</h3>
+        </div>
+        <form [formGroup]="pagamentoForm" (ngSubmit)="onSubmit()">
+          <div class="card-body">
+            <!-- Valor Pago -->
+            <div class="form-group">
+              <label for="valorPago">Valor Pago <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">R$</span>
+                </div>
+                <input type="number" class="form-control" id="valorPago"
+                       formControlName="valorPago" step="0.01" min="0"
+                       [class.is-invalid]="submitted && f['valorPago'].errors">
+              </div>
+              <div *ngIf="submitted && f['valorPago'].errors" class="invalid-feedback d-block">
+                <div *ngIf="f['valorPago'].errors['required']">Valor pago é obrigatório</div>
+                <div *ngIf="f['valorPago'].errors['min']">Valor deve ser maior que zero</div>
+              </div>
+            </div>
+
+            <!-- Forma de Pagamento -->
+            <div class="form-group">
+              <label for="formaPagamento">Forma de Pagamento <span class="text-danger">*</span></label>
+              <select class="form-control" id="formaPagamento"
+                      formControlName="formaPagamento"
+                      [class.is-invalid]="submitted && f['formaPagamento'].errors">
+                <option *ngFor="let forma of formasPagamento" [value]="forma.value">
+                  {{ forma.label }}
+                </option>
+              </select>
+              <div *ngIf="submitted && f['formaPagamento'].errors" class="invalid-feedback">
+                <div *ngIf="f['formaPagamento'].errors['required']">Forma de pagamento é obrigatória</div>
+              </div>
+            </div>
+
+            <!-- Data do Pagamento -->
+            <div class="form-group">
+              <label for="dataPagamento">Data do Pagamento <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="dataPagamento"
+                     formControlName="dataPagamento"
+                     [class.is-invalid]="submitted && f['dataPagamento'].errors">
+              <div *ngIf="submitted && f['dataPagamento'].errors" class="invalid-feedback">
+                <div *ngIf="f['dataPagamento'].errors['required']">Data do pagamento é obrigatória</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button type="submit" class="btn btn-success" [disabled]="loading">
+              <span *ngIf="!loading"><i class="fas fa-check mr-2"></i>Confirmar Pagamento</span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm mr-2"></span>
+                Processando...
+              </span>
+            </button>
+            <button type="button" class="btn btn-secondary ml-2" (click)="cancelar()" [disabled]="loading">
+              <i class="fas fa-times mr-2"></i>Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

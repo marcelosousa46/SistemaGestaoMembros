@@ -1,0 +1,161 @@
+<div class="container-fluid py-4">
+  <div class="row mb-3">
+    <div class="col-12">
+      <h1 class="h3"><i class="fas fa-tags mr-2"></i>{{ pageTitle }}</h1>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+    <i class="fas fa-exclamation-triangle mr-2"></i>
+    {{ error }}
+    <button type="button" class="close" (click)="error = ''">
+      <span>&times;</span>
+    </button>
+  </div>
+
+  <!-- Formulário -->
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title"><i class="fas fa-edit mr-2"></i>Dados do Plano</h3>
+        </div>
+        <form [formGroup]="planoForm" (ngSubmit)="onSubmit()">
+          <div class="card-body">
+            <!-- Nome -->
+            <div class="form-group">
+              <label for="nome">Nome do Plano <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="nome"
+                     formControlName="nome"
+                     [class.is-invalid]="submitted && f['nome'].errors"
+                     placeholder="Ex: Plano Básico, Plano Premium">
+              <div *ngIf="submitted && f['nome'].errors" class="invalid-feedback">
+                <div *ngIf="f['nome'].errors['required']">Nome é obrigatório</div>
+                <div *ngIf="f['nome'].errors['maxlength']">Nome deve ter no máximo 100 caracteres</div>
+              </div>
+            </div>
+
+            <!-- Descrição -->
+            <div class="form-group">
+              <label for="descricao">Descrição</label>
+              <textarea class="form-control" id="descricao"
+                        formControlName="descricao" rows="3"
+                        [class.is-invalid]="submitted && f['descricao'].errors"
+                        placeholder="Descreva os benefícios e características do plano"></textarea>
+              <div *ngIf="submitted && f['descricao'].errors" class="invalid-feedback">
+                <div *ngIf="f['descricao'].errors['maxlength']">Descrição deve ter no máximo 500 caracteres</div>
+              </div>
+            </div>
+
+            <div class="row">
+              <!-- Valor Mensal -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="valorMensal">Valor Mensal <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <div class="input-group-prepend">
+                      <span class="input-group-text">R$</span>
+                    </div>
+                    <input type="number" class="form-control" id="valorMensal"
+                           formControlName="valorMensal" step="0.01" min="0"
+                           [class.is-invalid]="submitted && f['valorMensal'].errors">
+                  </div>
+                  <div *ngIf="submitted && f['valorMensal'].errors" class="invalid-feedback d-block">
+                    <div *ngIf="f['valorMensal'].errors['required']">Valor mensal é obrigatório</div>
+                    <div *ngIf="f['valorMensal'].errors['min']">Valor deve ser maior que zero</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dia de Vencimento -->
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="diaVencimento">Dia de Vencimento <span class="text-danger">*</span></label>
+                  <input type="number" class="form-control" id="diaVencimento"
+                         formControlName="diaVencimento" min="1" max="28"
+                         [class.is-invalid]="submitted && f['diaVencimento'].errors">
+                  <small class="form-text text-muted">
+                    Dia do mês para vencimento (1 a 28)
+                  </small>
+                  <div *ngIf="submitted && f['diaVencimento'].errors" class="invalid-feedback">
+                    <div *ngIf="f['diaVencimento'].errors['required']">Dia de vencimento é obrigatório</div>
+                    <div *ngIf="f['diaVencimento'].errors['min'] || f['diaVencimento'].errors['max']">
+                      Dia deve estar entre 1 e 28
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Permite Desconto -->
+            <div class="form-group">
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="permiteDesconto"
+                       formControlName="permiteDesconto">
+                <label class="custom-control-label" for="permiteDesconto">
+                  Permite aplicar desconto nas mensalidades
+                </label>
+              </div>
+            </div>
+
+            <!-- Desconto Máximo -->
+            <div class="form-group" *ngIf="f['permiteDesconto'].value">
+              <label for="descontoMaximo">Desconto Máximo (%)</label>
+              <div class="input-group">
+                <input type="number" class="form-control" id="descontoMaximo"
+                       formControlName="descontoMaximo" min="0" max="100" step="0.01"
+                       [class.is-invalid]="submitted && f['descontoMaximo'].errors">
+                <div class="input-group-append">
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+              <div *ngIf="submitted && f['descontoMaximo'].errors" class="invalid-feedback d-block">
+                <div *ngIf="f['descontoMaximo'].errors['min'] || f['descontoMaximo'].errors['max']">
+                  Desconto deve estar entre 0 e 100%
+                </div>
+              </div>
+            </div>
+
+            <!-- Multiplicador de Pontos -->
+            <div class="form-group">
+              <label for="multiplicadorPontos">Multiplicador de Pontos de Fidelidade <span class="text-danger">*</span></label>
+              <input type="number" class="form-control" id="multiplicadorPontos"
+                     formControlName="multiplicadorPontos" min="0" step="0.1"
+                     [class.is-invalid]="submitted && f['multiplicadorPontos'].errors">
+              <small class="form-text text-muted">
+                Multiplicador aplicado aos pontos ganhos (ex: 1.5 = 50% mais pontos, 2 = dobro de pontos)
+              </small>
+              <div *ngIf="submitted && f['multiplicadorPontos'].errors" class="invalid-feedback">
+                <div *ngIf="f['multiplicadorPontos'].errors['required']">Multiplicador é obrigatório</div>
+                <div *ngIf="f['multiplicadorPontos'].errors['min']">Multiplicador não pode ser negativo</div>
+              </div>
+            </div>
+
+            <!-- Dica -->
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle mr-2"></i>
+              <strong>Dica:</strong> O multiplicador de pontos incentiva membros a escolherem planos premium.
+              Um plano com multiplicador 2 dá o dobro de pontos em cada pagamento.
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              <span *ngIf="!loading">
+                <i class="fas fa-check mr-2"></i>{{ isEditMode ? 'Atualizar' : 'Criar' }} Plano
+              </span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm mr-2"></span>
+                Salvando...
+              </span>
+            </button>
+            <button type="button" class="btn btn-secondary ml-2" (click)="cancelar()" [disabled]="loading">
+              <i class="fas fa-times mr-2"></i>Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

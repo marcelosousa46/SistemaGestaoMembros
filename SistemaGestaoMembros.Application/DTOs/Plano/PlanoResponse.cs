@@ -14,4 +14,6 @@ public class PlanoResponse
     public bool PermiteDesconto { get; set; }
     public decimal DescontoMaximo { get; set; }
     public decimal MultiplicadorPontos { get; set; }
+    public DateTime DataCriacao { get; set; }
+    public DateTime? DataAtualizacao { get; set; }
 }

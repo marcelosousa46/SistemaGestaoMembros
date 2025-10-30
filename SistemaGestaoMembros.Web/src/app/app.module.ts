@@ -23,6 +23,15 @@ import { MembroFormComponent } from './features/membros/form/membro-form.compone
 // Components - Audit
 import { AuditComponent } from './features/audit/audit.component';
 
+// Components - Mensalidades
+import { MensalidadesListComponent } from './features/mensalidades/list/mensalidades-list.component';
+import { PagarMensalidadeComponent } from './features/mensalidades/pagar/pagar-mensalidade.component';
+import { CriarMensalidadeComponent } from './features/mensalidades/criar/criar-mensalidade.component';
+
+// Components - Planos
+import { PlanosListComponent } from './features/planos/list/planos-list.component';
+import { PlanoFormComponent } from './features/planos/form/plano-form.component';
+
 // Components - Shared
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
 
@@ -35,6 +44,11 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
     MembrosListComponent,
     MembroFormComponent,
     AuditComponent,
+    MensalidadesListComponent,
+    PagarMensalidadeComponent,
+    CriarMensalidadeComponent,
+    PlanosListComponent,
+    PlanoFormComponent,
     NavbarComponent
   ],
   imports: [

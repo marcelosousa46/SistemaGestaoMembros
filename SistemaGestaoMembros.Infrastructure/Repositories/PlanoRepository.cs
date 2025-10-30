@@ -14,7 +14,7 @@ public class PlanoRepository : Repository<Plano>, IPlanoRepository
     {
     }
 
-    public async Task<IEnumerable<Plano>> ObterAtivoAsync()
+    public async Task<IEnumerable<Plano>> ObterAtivosAsync()
     {
         return await _dbSet.Where(p => p.Ativo).ToListAsync();
     }
@@ -22,5 +22,11 @@ public class PlanoRepository : Repository<Plano>, IPlanoRepository
     public async Task<Plano?> ObterPorNomeAsync(string nome)
     {
         return await _dbSet.FirstOrDefaultAsync(p => p.Nome == nome);
+    }
+
+    public async Task<bool> TemMembrosVinculadosAsync(int planoId)
+    {
+        return await _context.Set<MembroPlano>()
+            .AnyAsync(mp => mp.PlanoId == planoId);
     }
 }

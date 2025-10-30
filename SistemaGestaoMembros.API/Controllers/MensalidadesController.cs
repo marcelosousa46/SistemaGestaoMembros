@@ -42,6 +42,17 @@ public class MensalidadesController : ControllerBase
     }
 
     /// <summary>
+    /// Obtém todas as mensalidades
+    /// </summary>
+    [HttpGet]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<IActionResult> ObterTodas()
+    {
+        var resultado = await _mensalidadeService.ObterTodasAsync();
+        return resultado.Sucesso ? Ok(resultado.Dados) : BadRequest(resultado.Erro);
+    }
+
+    /// <summary>
     /// Obtém mensalidades vencidas
     /// </summary>
     [HttpGet("vencidas")]

@@ -1,0 +1,99 @@
+<div class="container-fluid py-4">
+  <div class="row mb-3">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+      <h1 class="h3 mb-0"><i class="fas fa-file-invoice-dollar mr-2"></i>Mensalidades</h1>
+      <button class="btn btn-primary" routerLink="/mensalidades/nova">
+        <i class="fas fa-plus mr-2"></i>Nova Mensalidade
+      </button>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Filtrar por membro" [(ngModel)]="membroFilter" (ngModelChange)="aplicarFiltros()">
+        </div>
+        <div class="col-md-3">
+          <select class="form-control" [(ngModel)]="statusFilter" (ngModelChange)="aplicarFiltros()">
+            <option value="">Todos os Status</option>
+            <option [value]="StatusMensalidade.Pendente">Pendente</option>
+            <option [value]="StatusMensalidade.Paga">Paga</option>
+            <option [value]="StatusMensalidade.Vencida">Vencida</option>
+            <option [value]="StatusMensalidade.Cancelada">Cancelada</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Competência (MM/AAAA)" [(ngModel)]="competenciaFilter" (ngModelChange)="aplicarFiltros()">
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-secondary btn-block" (click)="limparFiltros()">
+            <i class="fas fa-eraser mr-1"></i>Limpar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Carregando...</span>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <!-- Tabela -->
+  <div class="card" *ngIf="!loading && !error">
+    <div class="card-body table-responsive p-0">
+      <table class="table table-hover table-striped">
+        <thead>
+          <tr>
+            <th>Membro</th>
+            <th>Plano</th>
+            <th>Competência</th>
+            <th>Vencimento</th>
+            <th class="text-right">Valor</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let mensalidade of mensalidadesFiltradas" [class.table-danger]="estaVencida(mensalidade)">
+            <td>{{ mensalidade.nomeMembro }}</td>
+            <td>{{ mensalidade.nomePlano }}</td>
+            <td>{{ mensalidade.competencia }}</td>
+            <td>{{ formatarData(mensalidade.dataVencimento) }}</td>
+            <td class="text-right">{{ formatarMoeda(mensalidade.valorTotal) }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusBadgeClass(mensalidade.status)">
+                {{ getStatusLabel(mensalidade.status) }}
+              </span>
+            </td>
+            <td>
+              <button *ngIf="mensalidade.status === StatusMensalidade.Pendente || mensalidade.status === StatusMensalidade.Vencida"
+                      class="btn btn-sm btn-success mr-1" (click)="pagar(mensalidade)" title="Pagar">
+                <i class="fas fa-dollar-sign"></i>
+              </button>
+              <button *ngIf="mensalidade.status === StatusMensalidade.Pendente"
+                      class="btn btn-sm btn-danger" (click)="cancelar(mensalidade.id)" title="Cancelar">
+                <i class="fas fa-times"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="mensalidadesFiltradas.length === 0">
+            <td colspan="7" class="text-center py-4">
+              <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+              <p class="text-muted">Nenhuma mensalidade encontrada</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
