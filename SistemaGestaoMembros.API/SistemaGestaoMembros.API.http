@@ -1,0 +1,6 @@
+@SistemaGestaoMembros.API_HostAddress = http://localhost:5047
+
+GET {{SistemaGestaoMembros.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,701 @@
+{
+	"info": {
+		"_postman_id": "sistema-gestao-membros-v2",
+		"name": "Sistema Gestão de Membros API v2 - Completo",
+		"description": "Collection completa com autenticação avançada, auditoria e gerenciamento de membros",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5047",
+			"type": "string"
+		},
+		{
+			"key": "access_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refresh_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Autenticação",
+			"item": [
+				{
+					"name": "Registrar Usuário",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', jsonData.token);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.refreshToken);",
+									"    console.log('Access Token armazenado');",
+									"    console.log('Refresh Token armazenado');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Admin Sistema\",\n  \"email\": \"admin@sistema.com\",\n  \"senha\": \"Admin@123\",\n  \"confirmarSenha\": \"Admin@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/registrar",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"registrar"
+							]
+						},
+						"description": "Cria novo usuário e retorna tokens JWT e refresh token"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', jsonData.token);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.refreshToken);",
+									"    console.log('Access Token atualizado');",
+									"    console.log('Refresh Token atualizado');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@sistema.com\",\n  \"senha\": \"Admin@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"login"
+							]
+						},
+						"description": "Realiza login e retorna tokens"
+					},
+					"response": []
+				},
+				{
+					"name": "Renovar Token (Refresh)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('access_token', jsonData.token);",
+									"    pm.collectionVariables.set('refresh_token', jsonData.refreshToken);",
+									"    console.log('Tokens renovados com sucesso');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/refresh-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"refresh-token"
+							]
+						},
+						"description": "Renova access token usando refresh token. Revoga o token antigo."
+					},
+					"response": []
+				},
+				{
+					"name": "Revogar Token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"{{refresh_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/revogar-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"revogar-token"
+							]
+						},
+						"description": "Revoga um refresh token específico (requer autenticação)"
+					},
+					"response": []
+				},
+				{
+					"name": "Esqueci Senha",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@sistema.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/esqueci-senha",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"esqueci-senha"
+							]
+						},
+						"description": "Gera token de reset de senha (válido por 1 hora)"
+					},
+					"response": []
+				},
+				{
+					"name": "Redefinir Senha",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"SEU_TOKEN_DE_RESET_AQUI\",\n  \"novaSenha\": \"NovaSenha@123\",\n  \"confirmarNovaSenha\": \"NovaSenha@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/redefinir-senha",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"redefinir-senha"
+							]
+						},
+						"description": "Redefine senha usando token. Revoga todos os refresh tokens do usuário."
+					},
+					"response": []
+				},
+				{
+					"name": "Alterar Senha",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"senhaAtual\": \"Admin@123\",\n  \"novaSenha\": \"NovaAdmin@123\",\n  \"confirmarNovaSenha\": \"NovaAdmin@123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Auth/alterar-senha",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"alterar-senha"
+							]
+						},
+						"description": "Altera senha do usuário autenticado"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Usuário Autenticado",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"me"
+							]
+						},
+						"description": "Retorna informações do usuário logado (id, nome, email, roles)"
+					},
+					"response": []
+				},
+				{
+					"name": "Validar Token",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Auth/validar-token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Auth",
+								"validar-token"
+							]
+						},
+						"description": "Verifica se o token JWT é válido"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de autenticação com JWT, refresh tokens e recuperação de senha"
+		},
+		{
+			"name": "2. Auditoria",
+			"item": [
+				{
+					"name": "Meus Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Audit/meus-logs?quantidade=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Audit",
+								"meus-logs"
+							],
+							"query": [
+								{
+									"key": "quantidade",
+									"value": "100"
+								}
+							]
+						},
+						"description": "Retorna logs de auditoria do usuário autenticado (todos os usuários)"
+					},
+					"response": []
+				},
+				{
+					"name": "Logs por Usuário (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Audit/usuario/1?quantidade=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Audit",
+								"usuario",
+								"1"
+							],
+							"query": [
+								{
+									"key": "quantidade",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Logs de um usuário específico (apenas Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Logs por Ação (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Audit/acao/Login?quantidade=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Audit",
+								"acao",
+								"Login"
+							],
+							"query": [
+								{
+									"key": "quantidade",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Filtra logs por ação: Login, Registrar, RefreshToken, RevogarToken, EsqueciSenha, RedefinirSenha (apenas Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Logs por Período (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Audit/periodo?dataInicio=2025-10-01&dataFim=2025-10-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Audit",
+								"periodo"
+							],
+							"query": [
+								{
+									"key": "dataInicio",
+									"value": "2025-10-01"
+								},
+								{
+									"key": "dataFim",
+									"value": "2025-10-31"
+								}
+							]
+						},
+						"description": "Logs entre duas datas (apenas Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Todos os Logs com Paginação (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Audit?pagina=1&tamanhoPagina=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Audit"
+							],
+							"query": [
+								{
+									"key": "pagina",
+									"value": "1"
+								},
+								{
+									"key": "tamanhoPagina",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Todos os logs com paginação (apenas Admin)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de consulta de logs de auditoria com rastreamento de IP e User-Agent"
+		},
+		{
+			"name": "3. Membros",
+			"item": [
+				{
+					"name": "Listar Todos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Membros",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros"
+							]
+						},
+						"description": "Lista todos os membros (todos os usuários autenticados)"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Membros/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros",
+								"1"
+							]
+						},
+						"description": "Obtém um membro específico (todos os usuários autenticados)"
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar por Nome",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Membros/buscar/João",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros",
+								"buscar",
+								"João"
+							]
+						},
+						"description": "Busca membros por nome (todos os usuários autenticados)"
+					},
+					"response": []
+				},
+				{
+					"name": "Obter por Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Membros/status/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros",
+								"status",
+								"1"
+							]
+						},
+						"description": "Filtra por status: 0=Inativo, 1=Ativo, 2=Suspenso, 3=Inadimplente"
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Membro (Manager/Admin)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"MEM001\",\n  \"nome\": \"João Silva\",\n  \"cpf\": \"12345678901\",\n  \"rg\": \"MG1234567\",\n  \"dataNascimento\": \"1990-01-15\",\n  \"email\": \"joao.silva@email.com\",\n  \"telefone\": \"(31) 3333-4444\",\n  \"celular\": \"(31) 98765-4321\",\n  \"logradouro\": \"Rua das Flores\",\n  \"numero\": \"123\",\n  \"complemento\": \"Apto 101\",\n  \"bairro\": \"Centro\",\n  \"cidade\": \"Belo Horizonte\",\n  \"estado\": \"MG\",\n  \"cep\": \"30000-000\",\n  \"observacoes\": \"Membro fundador\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Membros",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros"
+							]
+						},
+						"description": "Cria novo membro (Manager ou Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Membro (Manager/Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 1,\n  \"codigo\": \"MEM001\",\n  \"nome\": \"João Silva Santos\",\n  \"cpf\": \"12345678901\",\n  \"rg\": \"MG1234567\",\n  \"dataNascimento\": \"1990-01-15\",\n  \"email\": \"joao.silva@email.com\",\n  \"telefone\": \"(31) 3333-4444\",\n  \"celular\": \"(31) 98765-4321\",\n  \"logradouro\": \"Rua das Flores\",\n  \"numero\": \"123\",\n  \"complemento\": \"Apto 101\",\n  \"bairro\": \"Centro\",\n  \"cidade\": \"Belo Horizonte\",\n  \"estado\": \"MG\",\n  \"cep\": \"30000-000\",\n  \"observacoes\": \"Membro atualizado\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Membros/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros",
+								"1"
+							]
+						},
+						"description": "Atualiza membro existente (Manager ou Admin)"
+					},
+					"response": []
+				},
+				{
+					"name": "Alterar Status",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "2",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/Membros/1/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros",
+								"1",
+								"status"
+							]
+						},
+						"description": "Altera status do membro (todos os usuários autenticados)"
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Membro (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/Membros/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"Membros",
+								"1"
+							]
+						},
+						"description": "Remove um membro (apenas Admin)"
+					},
+					"response": []
+				}
+			],
+			"description": "Gerenciamento de membros com autorização baseada em roles"
+		}
+	]
+}

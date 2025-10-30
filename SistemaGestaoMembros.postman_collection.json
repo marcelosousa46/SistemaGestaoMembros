@@ -1,0 +1,763 @@
+{
+	"info": {
+		"_postman_id": "sistema-gestao-membros-collection",
+		"name": "Sistema Gestão de Membros API",
+		"description": "Collection completa da API de Gestão de Membros com exemplos de todas as operações",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Membros",
+			"item": [
+				{
+					"name": "Criar Membro",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"codigo\": \"MEM001\",\n  \"nome\": \"João Silva\",\n  \"cpf\": \"11144477735\",\n  \"rg\": \"MG1234567\",\n  \"dataNascimento\": \"1990-01-15\",\n  \"email\": \"joao.silva@email.com\",\n  \"telefone\": \"(31) 3333-4444\",\n  \"celular\": \"(31) 98765-4321\",\n  \"logradouro\": \"Rua das Flores\",\n  \"numero\": \"123\",\n  \"complemento\": \"Apto 301\",\n  \"bairro\": \"Centro\",\n  \"cidade\": \"Belo Horizonte\",\n  \"estado\": \"MG\",\n  \"cep\": \"30000-000\",\n  \"observacoes\": \"Cliente VIP\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Membros",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos os Membros",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Membros",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Membro por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Membros/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Membro por Nome",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Membros/buscar/João",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros",
+								"buscar",
+								"João"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Filtrar Membros por Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Membros/status/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros",
+								"status",
+								"1"
+							]
+						},
+						"description": "Status: 1=Ativo, 2=Inativo, 3=Suspenso, 4=Bloqueado"
+					},
+					"response": []
+				},
+				{
+					"name": "Atualizar Membro",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 1,\n  \"nome\": \"João Silva Santos\",\n  \"rg\": \"MG1234567\",\n  \"dataNascimento\": \"1990-01-15\",\n  \"email\": \"joao.silva@email.com\",\n  \"telefone\": \"(31) 3333-4444\",\n  \"celular\": \"(31) 98765-4321\",\n  \"logradouro\": \"Rua das Flores\",\n  \"numero\": \"123\",\n  \"complemento\": \"Apto 301\",\n  \"bairro\": \"Centro\",\n  \"cidade\": \"Belo Horizonte\",\n  \"estado\": \"MG\",\n  \"cep\": \"30000-000\",\n  \"observacoes\": \"Cliente VIP - Atualizado\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Membros/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Alterar Status do Membro",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "2"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Membros/1/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros",
+								"1",
+								"status"
+							]
+						},
+						"description": "Status: 1=Ativo, 2=Inativo, 3=Suspenso, 4=Bloqueado"
+					},
+					"response": []
+				},
+				{
+					"name": "Remover Membro",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Membros/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Membros",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Planos",
+			"item": [
+				{
+					"name": "Criar Plano",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nome\": \"Plano Basic\",\n  \"descricao\": \"Plano básico com benefícios essenciais\",\n  \"valorMensal\": 99.90,\n  \"diaVencimento\": 10,\n  \"permiteDesconto\": true,\n  \"descontoMaximo\": 10,\n  \"multiplicadorPontos\": 1.0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Planos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Planos"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Mensalidades",
+			"item": [
+				{
+					"name": "Criar Mensalidade",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"membroId\": 1,\n  \"planoId\": 1,\n  \"competencia\": \"11/2024\",\n  \"dataVencimento\": \"2024-11-10\",\n  \"valorOriginal\": 99.90\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Mensalidade por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Mensalidades do Membro",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/membro/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"membro",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Mensalidades Vencidas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/vencidas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"vencidas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Pagar Mensalidade",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mensalidadeId\": 1,\n  \"valorPago\": 99.90,\n  \"formaPagamento\": 4,\n  \"dataPagamento\": \"2024-11-10T10:30:00\",\n  \"valorDesconto\": 0,\n  \"valorMulta\": 0,\n  \"valorJuros\": 0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/pagar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"pagar"
+							]
+						},
+						"description": "FormaPagamento: 1=Dinheiro, 2=CartaoDebito, 3=CartaoCredito, 4=Pix, 5=Transferencia, 6=Boleto, 7=Cheque"
+					},
+					"response": []
+				},
+				{
+					"name": "Pagar Mensalidade com Desconto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mensalidadeId\": 1,\n  \"valorPago\": 89.91,\n  \"formaPagamento\": 4,\n  \"dataPagamento\": \"2024-11-05T10:30:00\",\n  \"valorDesconto\": 9.99,\n  \"valorMulta\": 0,\n  \"valorJuros\": 0\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/pagar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"pagar"
+							]
+						},
+						"description": "Pagamento antecipado com 10% de desconto"
+					},
+					"response": []
+				},
+				{
+					"name": "Pagar Mensalidade em Atraso",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"mensalidadeId\": 1,\n  \"valorPago\": 105.89,\n  \"formaPagamento\": 4,\n  \"dataPagamento\": \"2024-11-20T10:30:00\",\n  \"valorDesconto\": 0,\n  \"valorMulta\": 4.00,\n  \"valorJuros\": 1.99\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/pagar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"pagar"
+							]
+						},
+						"description": "Pagamento em atraso com multa (4%) e juros (2%)"
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelar Mensalidade",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Mensalidades/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Mensalidades",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recibos",
+			"item": [
+				{
+					"name": "Criar Recibo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"membroId\": 1,\n  \"valorTotal\": 99.90,\n  \"formaPagamento\": 4,\n  \"descricao\": \"Pagamento de mensalidade\",\n  \"itens\": [\n    {\n      \"mensalidadeId\": 1,\n      \"descricao\": \"Mensalidade 11/2024\",\n      \"valor\": 99.90\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Criar Recibo Múltiplos Itens",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"membroId\": 1,\n  \"valorTotal\": 199.80,\n  \"formaPagamento\": 3,\n  \"descricao\": \"Pagamento de mensalidades em atraso\",\n  \"itens\": [\n    {\n      \"mensalidadeId\": 1,\n      \"descricao\": \"Mensalidade 11/2024\",\n      \"valor\": 99.90\n    },\n    {\n      \"mensalidadeId\": 2,\n      \"descricao\": \"Mensalidade 12/2024\",\n      \"valor\": 99.90\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Recibo por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obter Recibo por Número",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos/numero/REC-00001",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos",
+								"numero",
+								"REC-00001"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Recibos do Membro",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos/membro/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos",
+								"membro",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelar Recibo",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos/1/cancelar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos",
+								"1",
+								"cancelar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Estornar Recibo",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Recibos/1/estornar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Recibos",
+								"1",
+								"estornar"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fidelidade",
+			"item": [
+				{
+					"name": "Obter Programa Fidelidade",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Fidelidade/membro/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Fidelidade",
+								"membro",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Recompensas Disponíveis",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Fidelidade/recompensas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Fidelidade",
+								"recompensas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resgatar Recompensa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"membroId\": 1,\n  \"recompensaId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:5047/api/Fidelidade/resgatar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Fidelidade",
+								"resgatar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aprovar Resgate",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Fidelidade/resgates/1/aprovar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Fidelidade",
+								"resgates",
+								"1",
+								"aprovar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelar Resgate",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5047/api/Fidelidade/resgates/1/cancelar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5047",
+							"path": [
+								"api",
+								"Fidelidade",
+								"resgates",
+								"1",
+								"cancelar"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5047",
+			"type": "string"
+		}
+	]
+}
+

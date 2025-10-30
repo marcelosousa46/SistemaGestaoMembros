@@ -1,0 +1,84 @@
+<div class="container">
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">
+            <i class="fas fa-users text-primary"></i>
+            Sistema de Gestão de Membros
+          </h2>
+          <h4 class="text-center mb-4">Login</h4>
+
+          <div *ngIf="error" class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-circle"></i> {{ error }}
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label">E-mail</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="fas fa-envelope"></i>
+                </span>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  formControlName="email"
+                  placeholder="seu@email.com"
+                  [class.is-invalid]="submitted && f['email'].errors"
+                />
+              </div>
+              <div *ngIf="submitted && f['email'].errors" class="invalid-feedback d-block">
+                <div *ngIf="f['email'].errors['required']">E-mail é obrigatório</div>
+                <div *ngIf="f['email'].errors['email']">E-mail inválido</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="senha" class="form-label">Senha</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="fas fa-lock"></i>
+                </span>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="senha"
+                  formControlName="senha"
+                  placeholder="Digite sua senha"
+                  [class.is-invalid]="submitted && f['senha'].errors"
+                />
+              </div>
+              <div *ngIf="submitted && f['senha'].errors" class="invalid-feedback d-block">
+                <div *ngIf="f['senha'].errors['required']">Senha é obrigatória</div>
+                <div *ngIf="f['senha'].errors['minlength']">Senha deve ter no mínimo 6 caracteres</div>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+              <button type="submit" class="btn btn-primary" [disabled]="loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                <i *ngIf="!loading" class="fas fa-sign-in-alt me-2"></i>
+                {{ loading ? 'Entrando...' : 'Entrar' }}
+              </button>
+            </div>
+
+            <div class="text-center">
+              <a routerLink="/esqueci-senha" class="text-decoration-none">Esqueci minha senha</a>
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+              <p class="mb-0">
+                Não tem uma conta?
+                <a routerLink="/registrar" class="text-decoration-none fw-bold">Cadastre-se</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

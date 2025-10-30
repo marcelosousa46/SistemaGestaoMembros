@@ -1,0 +1,188 @@
+<div class="container-fluid mt-4">
+  <div class="row mb-4">
+    <div class="col">
+      <h2>
+        <i class="fas fa-tachometer-alt me-2"></i>
+        Dashboard
+      </h2>
+      <p class="text-muted">
+        Bem-vindo, {{ authService.currentUserValue?.nome }}!
+        <span class="badge bg-primary ms-2">{{ authService.currentUserValue?.roles }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading">
+    <!-- Cards de Estatísticas -->
+    <div class="row mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <div class="stat-icon bg-primary">
+                  <i class="fas fa-users"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="text-muted mb-1">Total de Membros</h6>
+                <h3 class="mb-0">{{ totalMembros }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <div class="stat-icon bg-success">
+                  <i class="fas fa-user-check"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="text-muted mb-1">Membros Ativos</h6>
+                <h3 class="mb-0">{{ membrosAtivos }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0">
+                <div class="stat-icon bg-secondary">
+                  <i class="fas fa-user-times"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h6 class="text-muted mb-1">Membros Inativos</h6>
+                <h3 class="mb-0">{{ membrosInativos }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Membros Recentes -->
+      <div class="col-lg-6 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 pt-3">
+            <h5 class="mb-0">
+              <i class="fas fa-user-plus me-2 text-primary"></i>
+              Membros Recentes
+            </h5>
+          </div>
+          <div class="card-body">
+            <div *ngIf="recentMembros.length === 0" class="text-center text-muted py-3">
+              <i class="fas fa-inbox fa-2x mb-2"></i>
+              <p class="mb-0">Nenhum membro cadastrado</p>
+            </div>
+
+            <div class="list-group list-group-flush">
+              <div *ngFor="let membro of recentMembros" class="list-group-item px-0">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div>
+                    <h6 class="mb-1">{{ membro.nome }}</h6>
+                    <small class="text-muted">
+                      <i class="fas fa-envelope me-1"></i>
+                      {{ membro.email }}
+                    </small>
+                  </div>
+                  <span [class]="getStatusClass(membro.status)">
+                    {{ getStatusText(membro.status) }}
+                  </span>
+                </div>
+                <small class="text-muted">
+                  <i class="fas fa-calendar me-1"></i>
+                  Cadastrado em {{ membro.dataCadastro | date: 'dd/MM/yyyy' }}
+                </small>
+              </div>
+            </div>
+
+            <div class="text-center mt-3" *ngIf="recentMembros.length > 0">
+              <a routerLink="/membros" class="btn btn-sm btn-outline-primary">
+                Ver Todos os Membros
+                <i class="fas fa-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Atividades Recentes -->
+      <div class="col-lg-6 mb-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 pt-3">
+            <h5 class="mb-0">
+              <i class="fas fa-history me-2 text-primary"></i>
+              Suas Atividades Recentes
+            </h5>
+          </div>
+          <div class="card-body">
+            <div *ngIf="recentLogs.length === 0" class="text-center text-muted py-3">
+              <i class="fas fa-clipboard-list fa-2x mb-2"></i>
+              <p class="mb-0">Nenhuma atividade registrada</p>
+            </div>
+
+            <div class="list-group list-group-flush">
+              <div *ngFor="let log of recentLogs" class="list-group-item px-0">
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1">{{ log.acao }}</h6>
+                    <small class="text-muted" *ngIf="log.descricao">
+                      {{ log.descricao }}
+                    </small>
+                  </div>
+                </div>
+                <small class="text-muted">
+                  <i class="fas fa-clock me-1"></i>
+                  {{ log.dataHora | date: 'dd/MM/yyyy HH:mm' }}
+                </small>
+              </div>
+            </div>
+
+            <div class="text-center mt-3" *ngIf="recentLogs.length > 0">
+              <a routerLink="/audit" class="btn btn-sm btn-outline-primary">
+                Ver Todos os Logs
+                <i class="fas fa-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botões de Ação Rápida -->
+    <div class="row" *ngIf="authService.isManager">
+      <div class="col">
+        <div class="card border-0 shadow-sm bg-light">
+          <div class="card-body text-center py-4">
+            <h5 class="mb-3">Ações Rápidas</h5>
+            <a routerLink="/membros/novo" class="btn btn-primary me-2">
+              <i class="fas fa-user-plus me-2"></i>
+              Novo Membro
+            </a>
+            <a routerLink="/membros" class="btn btn-outline-primary">
+              <i class="fas fa-list me-2"></i>
+              Gerenciar Membros
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

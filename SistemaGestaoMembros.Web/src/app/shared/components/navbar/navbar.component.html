@@ -1,0 +1,97 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">
+      <i class="fas fa-users me-2"></i>
+      Sistema de Gestão de Membros
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleCollapse()"
+      [attr.aria-expanded]="!isCollapsed">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="!isCollapsed">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0" *ngIf="isAuthenticated">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="fas fa-home me-1"></i>
+            Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/membros" routerLinkActive="active">
+            <i class="fas fa-users me-1"></i>
+            Membros
+          </a>
+        </li>
+
+        <li class="nav-item" *ngIf="isManager">
+          <a class="nav-link" routerLink="/membros/novo" routerLinkActive="active">
+            <i class="fas fa-user-plus me-1"></i>
+            Novo Membro
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/audit" routerLinkActive="active">
+            <i class="fas fa-history me-1"></i>
+            {{ isAdmin ? 'Auditoria' : 'Meus Logs' }}
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false">
+            <i class="fas fa-user-circle me-1"></i>
+            {{ currentUser?.nome }}
+            <span class="badge bg-light text-primary ms-2">{{ userRole }}</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" routerLink="/perfil">
+                <i class="fas fa-user me-2"></i>
+                Meu Perfil
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/alterar-senha">
+                <i class="fas fa-key me-2"></i>
+                Alterar Senha
+              </a>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item text-danger" (click)="logout()" style="cursor: pointer;">
+                <i class="fas fa-sign-out-alt me-2"></i>
+                Sair
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0" *ngIf="!isAuthenticated">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">
+            <i class="fas fa-sign-in-alt me-1"></i>
+            Entrar
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/registrar" routerLinkActive="active">
+            <i class="fas fa-user-plus me-1"></i>
+            Cadastrar
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
